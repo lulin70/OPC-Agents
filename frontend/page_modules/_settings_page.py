@@ -49,7 +49,7 @@ def _create_settings_page():
             _t("settings_api_keys"),
             _t("settings_security"),
             _t("settings_profile"),
-            "经营早报",
+            _t("settings_briefing_tab"),
             _t("settings_backup"),
         ]
     )
@@ -84,23 +84,21 @@ def _render_briefing_settings(settings):
     )
 
     briefing = settings.briefing
-    st.markdown("### 经营早报订阅")
-    st.caption(
-        "定时任务只生成本地 Markdown 和可审阅邮件草稿；发送前必须由用户确认，不会自动触发 SMTP。"
-    )
+    st.markdown(f"### {_t('settings_briefing_heading')}")
+    st.caption(_t("settings_briefing_caption"))
     with st.form("briefing_config_form"):
-        enabled = st.checkbox("启用每日经营早报", value=briefing.enabled)
+        enabled = st.checkbox(_t("settings_briefing_enable"), value=briefing.enabled)
         recipient_email = st.text_input(
-            "收件邮箱（预留）",
+            _t("settings_briefing_recipient"),
             value=briefing.recipient_email,
-            help="用于后续邮件草稿/发送流程；当前不会触发 SMTP 外发。",
+            help=_t("settings_briefing_recipient_help"),
         )
         schedule_time = st.time_input(
-            "生成时间",
+            _t("settings_briefing_time"),
             value=datetime.strptime(briefing.schedule_time, "%H:%M").time(),
         )
         timezone = st.selectbox(
-            "时区",
+            _t("settings_briefing_timezone"),
             [
                 "Asia/Shanghai",
                 "Asia/Tokyo",
@@ -130,8 +128,8 @@ def _render_briefing_settings(settings):
                 else 0
             ),
         )
-        scope = st.text_input("数据范围", value=briefing.scope)
-        submitted = st.form_submit_button("保存早报设置", type="primary")
+        scope = st.text_input(_t("settings_briefing_scope"), value=briefing.scope)
+        submitted = st.form_submit_button(_t("settings_briefing_save"), type="primary")
 
     if submitted:
         updated = settings.update_briefing(
@@ -142,18 +140,29 @@ def _render_briefing_settings(settings):
             scope=scope.strip(),
         )
         if not updated:
-            st.error("早报设置无效，请检查时间、时区和数据范围。")
+            st.error(_t("settings_briefing_invalid"))
         else:
             sync_morning_brief_task(settings.briefing)
-            st.success("早报设置已保存，调度任务已同步。")
+            st.success(_t("settings_briefing_saved"))
             st.rerun()
 
     status = get_morning_brief_status()
     if status.get("configured"):
-        state = "已启用" if status.get("enabled") else "已停用"
-        st.info(f"调度状态：{state}；下次执行：{status.get('next_run_at') or '未安排'}")
+        state = _t(
+            "settings_briefing_state_enabled"
+            if status.get("enabled")
+            else "settings_briefing_state_disabled"
+        )
+        st.info(
+            _t(
+                "settings_briefing_status",
+                state=state,
+                next_run=status.get("next_run_at")
+                or _t("settings_briefing_not_scheduled"),
+            )
+        )
     else:
-        st.info("尚未创建早报调度任务。")
+        st.info(_t("settings_briefing_no_task"))
 
 
 def _render_llm_settings(settings):

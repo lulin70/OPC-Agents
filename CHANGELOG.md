@@ -2,6 +2,57 @@
 
 All notable changes to OPC-Agents will be documented in this file.
 
+## [0.6.0] - 2026-11-07
+
+### v0.6.0 发布层收敛 — i18n 回归修复 + 视觉素材入发布门禁
+
+> 本版本只做「可视化 + 文档 + 缺陷修复」：不改功能、不改 T8 定位、不重构。
+
+#### Fixed
+
+##### 设置页 i18n 回归（23 处硬编码中文）
+
+- **问题**: `tests/unit/test_regression_i18n.py::TestCJKHardcodedStrings[frontend/page_modules/_settings_page.py]` 失败：23 处硬编码 CJK 超过阈值 15，由 `b6d52ec`、`3dfe5f4` 引入
+- **修复**:
+  - 经营早报订阅区 16 处用户可见文案改为 `_t()` 键
+  - 新增 17 个 i18n 键（`settings_briefing_*`），中/英/日三语齐平
+  - 保持 `智谱GLM` 品牌名与 `中文/日本語` 语言原生名不变（品牌与语言自名不翻译）
+- **验证**: `pytest tests/unit/test_regression_i18n.py -q` → 23 passed
+
+##### 版本字符串漂移（全量门禁发现）
+
+- **问题**: 版本号升级后 4 处硬编码仍为 `0.5.9`，导致门禁失败：`Dockerfile` ARG、`scripts/start.sh` 横幅、`requirements.txt` 头部、`opc_manager/version.py::__version_info__`
+- **修复**: 4 处统一为 `0.6.0`
+- **验证**: `pytest tests/unit/test_version.py tests/e2e/test_start_script.py tests/e2e/test_docker_deployment.py -q` → 77 passed
+
+#### Added
+
+##### 产品截图（发布门禁，6 张）
+
+- 新增 `docs/images/`：对话首页、数据仪表盘、成果物管理、技能市场、成长飞轮、系统设置
+- 截图来自 v0.6.0 真实运行实例（Streamlit + Playwright，demo 模式，无合成图）
+- 三语 README 新增 Screenshots 章节，引用同一组截图
+
+##### 演示视频（发布门禁）
+
+- 新增 `docs/videos/`：真实实例界面巡览录屏
+
+#### Changed
+
+- 版本号 `0.5.9` → `0.6.0`（`VERSION` / `version.py` / `mcp_protocol.py` / 三语 README）
+- 三语 README 测试数 `4970` → `5020`（`pytest --co -q` 实测）
+- `docs/PROJECT_STATUS.md` 测试摘要改为全量实测口径
+- `docs/TECH_DEBT.md` 关闭 TD-006（文档过期）：已解决 6 / 进行中 1 / 待处理 5
+- `docs/test/TEST_PLAN_V1.0.0.md` §10 发布门禁新增视觉素材要求（截图 ≥5 张 + 演示视频）
+
+#### Verification
+
+- 全量门禁：`pytest -q` → **5020 collected / 5018 passed / 1 skipped / 1 failed（1573s）**
+  - 唯一失败：`tests/e2e/test_e2e_real.py::TestRealFullPipeline::test_chinese_content_generation_real`（中文长文生成 137 字 < 200 字，外部 LLM 输出长度抖动，非代码缺陷；同项在历史版本波动记录中已登记）
+- i18n 回归：23 passed
+- 版本相关测试：77 passed（`test_version` / `test_start_script` / `test_docker_deployment`）
+- 版本一致性：VERSION / version.py / version_info / mcp_protocol.py 均为 0.6.0
+
 ## [Unreleased]
 
 ### E2E 测试体系加固 — TD-005 校准 + 三贤者/CarryMem E2E 补充

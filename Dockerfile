@@ -1,4 +1,4 @@
-ARG VERSION=0.5.9
+ARG VERSION=0.6.0
 
 # Stage 1: Builder — install build dependencies and compile
 FROM python:3.11-slim AS builder

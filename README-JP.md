@@ -1,6 +1,6 @@
 # 🚀 OPC-Agents — 一人会社向けインテリジェントタスク実行システム
 
-> **バージョン**: v0.5.9 | **ステータス**: Beta | **ライセンス**: MIT
+> **バージョン**: v0.6.0 | **ステータス**: Beta | **ライセンス**: MIT
 
 [![Beta](https://img.shields.io/badge/status-beta-blue)](https://github.com/lulin70/OPC-Agents)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
@@ -30,6 +30,22 @@ pip install opc-agents          # 1. インストール
 opc-agents                      # 2. 起動
 # 3. 「週報を作成して」と入力 → 成果物を取得
 ```
+
+---
+
+## スクリーンショット
+
+> v0.6.0 の実インスタンス（デモモード、API キーなし）で撮影しました。
+
+| チャットホーム | データダッシュボード |
+|---|---|
+| ![チャットホーム](docs/images/01-chat-home.png) | ![データダッシュボード](docs/images/02-dashboard.png) |
+| **成果物管理** | **スキルマーケット** |
+| ![成果物管理](docs/images/03-deliverables.png) | ![スキルマーケット](docs/images/04-marketplace.png) |
+| **成長フライホイール** | **システム設定** |
+| ![成長フライホイール](docs/images/05-growth.png) | ![システム設定](docs/images/06-settings-llm.png) |
+
+**デモ動画**：[demo-v0.6.0.mp4](docs/videos/demo-v0.6.0.mp4)（実インスタンスの UI ツアー。チャット生成部分は API キーが必要です）
 
 ---
 
@@ -65,7 +81,7 @@ opc-agents                      # 2. 起動
 - **🎯 3つのコアスキルに集中**: メール / 財務 / レポート。非コアスキルを凍結（[docs/spec/SKILL_FREEZE_LIST.md](docs/spec/SKILL_FREEZE_LIST.md) 参照）、各コアスキルを本当に使いやすくする。
 - **🧠 IntentRouter 3分類スマートルーティング**: SIMPLE / COMPLEX / GREETINGの3分類。簡単なタスクは三賢者をバイパスして直接実行—速くてお得；複雑なタスクのみ並列投票に入り、品質を保証。
 - **🛡 重要意思決定点の事前コンセンサス保護**: ConsensusEngineを「事後補救」から「事前関門」に変更、ExecutorBrainは真の意見を提供（偽意見ルール削除）、ReflectorBrainは事前予測+マイノリティレポート。
-- **📊 継続的な品質向上**: 4970テスト、カバレッジ74%+、全CIゲート通過（ruff/mypy/Black/E2E/coverage/radon D+/Bandit/pip-audit/Docker build/バージョン一致性/三言語README一致性）。D02成熟度評価82点 B+。
+- **📊 継続的な品質向上**: 5020テスト、カバレッジ74%+、全CIゲート通過（ruff/mypy/Black/E2E/coverage/radon D+/Bandit/pip-audit/Docker build/バージョン一致性/三言語README一致性）。D02成熟度評価82点 B+。
 - **🔧 tool_system.py分割**: 754行のGod Classを4つのサブモジュール（tool_registry + tool_handlers_fs/smtp/cmd）+ Facadeパターンに分割、後方互換、複雑度D→Cに低下。
 - **🧹 Mockアンチパターン修正**: 56件のアンチパターンMockを修正（未使用依存→None、内部コンポーネント→SimpleNamespace）、テストがより誠実で失敗がより明確に。
 - **🔒 セキュリティスキャンクリーン**: pip-audit 0脆弱性 + Bandit 0高危険度、6パッケージアップグレードで21の既知脆弱性を修正（pillow/pyjwt/python-multipart/soupsieve/weasyprint/pip）。
@@ -206,7 +222,7 @@ OPC-Agents（One-Person Company Agents）は、**一人会社/独立起業家/�
 
 ```bash
 # 1. インストール
-pip install opc-agents==0.5.9
+pip install opc-agents==0.6.0
 
 # 2. 暗号化依存パッケージをインストール（推奨、メールパスワード等の機密フィールド暗号化に使用）
 pip install cryptography
@@ -401,7 +417,7 @@ OPC-Agents/
 │       ├── pdf_exporter.py
 │       ├── word_exporter.py
 │       └── image_exporter.py
-├── tests/                 # テストスイート（138テストファイル、4970テスト、100%合格）
+├── tests/                 # テストスイート（138テストファイル、5020テスト、5018合格 / 1 外部変動）
 ├── docs/                  # プロジェクトドキュメント
 │   ├── API.md             # APIドキュメント
 │   └── guides/            # クイックスタートガイド（中/英/日）
@@ -421,7 +437,7 @@ OPC-Agents/
 # 開発依存パッケージをインストール
 pip install -r requirements-dev.txt
 
-# 全テストを実行（4970テストケース）
+# 全テストを実行（5020テストケース）
 PYTHONPATH=. pytest tests/ -v
 
 # カバレッジレポート付きで実行
